@@ -1,5 +1,6 @@
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 import { handleContentRequest } from "./server/content";
 import { handleSession } from "./server/session";
 
@@ -76,7 +77,7 @@ function localSessionApi(): Plugin {
 export default defineConfig(({ mode }) => {
   Object.assign(process.env, loadEnv(mode, process.cwd(), ""));
   return {
-    plugins: [react(), localSessionApi()],
+    plugins: [react(), tailwindcss(), localSessionApi()],
     server: {
       host: "0.0.0.0",
       fs: {
